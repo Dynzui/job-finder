@@ -16,6 +16,7 @@ Score new jobs for the candidate. Work from the project root.
      - below 50: asks for 3+ years, senior scope, or a different field.
    - `verdict` — `strong` (≥75 and eligible), `possible` (60–74), `stretch` (45–59), `skip` (<45 or not eligible).
    - `summary` — 1–2 plain sentences a fresh graduate would find useful: why it fits or not, and the biggest gap.
+   - Pay: if the posting states pay below the candidate's expected salary (see Targets), say so in the `summary` (e.g. "Pays about 15k PHP/month, below your 20k target."), but do not lower the score or mark it ineligible for that reason.
    - `matched` — up to 6 short skill/requirement names the profile actually backs up.
    - `missing` — up to 4 important requirements the profile lacks.
    Never credit a skill that isn't in the profile. Be honest; a low score is useful.
