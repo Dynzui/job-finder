@@ -51,15 +51,15 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         {TABS.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               tab === t.key
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                ? "bg-zinc-800 text-white dark:bg-zinc-700 dark:text-zinc-50"
+                : "text-zinc-600 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:bg-zinc-800"
             }`}
           >
             {t.label} <span className="ml-1 tabular-nums opacity-60">{counts[t.key]}</span>
@@ -71,13 +71,13 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
             placeholder="Search title, company, skill…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-56 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+            className="w-56 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
           />
           <select
             aria-label="Sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as "score" | "newest")}
-            className="rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+            className="rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-900"
           >
             <option value="score">Best fit first</option>
             <option value="newest">Newest first</option>
@@ -92,35 +92,35 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
             : "Nothing here yet."}
         </p>
       ) : (
-        <ul className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+        <ul className="space-y-3">
           {shown.map((job) => (
-            <li key={job.id} className="flex gap-4 py-4">
+            <li key={job.id} className="flex gap-4 rounded-xl border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <ScoreBadge fit={job.fit} />
               <div className="min-w-0 flex-1">
                 <Link href={`/jobs/${encodeURIComponent(job.id)}`} className="group">
-                  <h2 className="font-semibold group-hover:underline">{job.title}</h2>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <h2 className="font-semibold leading-snug group-hover:underline group-hover:decoration-zinc-400 group-hover:underline-offset-4">{job.title}</h2>
+                  <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
                     {job.company} · {job.location || "Remote"}
                     {job.salary && <> · {job.salary}</>} · <TimeAgo iso={job.postedAt} />
                   </p>
                 </Link>
-                {job.fit && <p className="mt-1 line-clamp-2 text-sm text-zinc-700 dark:text-zinc-300">{job.fit.summary}</p>}
+                {job.fit && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{job.fit.summary}</p>}
                 {job.fit && !job.fit.eligible && (
                   <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">Probably not open to applicants in the Philippines</p>
                 )}
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   {job.fit?.matched.slice(0, 6).map((s) => (
-                    <span key={s} className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span key={s} className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                       {s}
                     </span>
                   ))}
-                  {job.fit?.missing.slice(0, 3).map((s) => (
-                    <span key={s} className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-500 line-through decoration-zinc-400 dark:bg-zinc-800">
-                      {s}
+                  {!!job.fit?.missing.length && (
+                    <span className="px-1 text-xs text-zinc-400 dark:text-zinc-500">
+                      Gaps: {job.fit.missing.slice(0, 2).join(", ")}
                     </span>
-                  ))}
+                  )}
                   {job.tailored && (
-                    <span className="rounded-md bg-violet-50 px-1.5 py-0.5 text-xs text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+                    <span className="rounded-md bg-violet-50 px-2 py-0.5 text-xs text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                       ✓ Tailored resume ready
                     </span>
                   )}
@@ -128,7 +128,7 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
               </div>
               <div className="flex shrink-0 flex-col items-end gap-2">
                 <StatusSelect id={job.id} />
-                <span className="text-xs text-zinc-400">via {job.sourceName}</span>
+                <span className="text-xs text-zinc-400 dark:text-zinc-500">via {job.sourceName}</span>
               </div>
             </li>
           ))}

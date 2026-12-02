@@ -22,9 +22,9 @@ export default function Home() {
         </div>
       )}
       <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Job Finder</h1>
-        <p className="mt-1 text-zinc-600 dark:text-zinc-400">
-          Junior web developer and IT support roles — remote or in Bacolod — collected daily and scored against my
+        <h1 className="text-3xl font-semibold tracking-tight">Job Finder</h1>
+        <p className="mt-1 text-zinc-500 dark:text-zinc-400">
+          Junior web developer and IT support roles, remote or in Bacolod, collected daily and scored against my
           profile by Claude.
         </p>
         <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -34,7 +34,7 @@ export default function Home() {
             ["Strong fits", strong],
             ["Tailored applications", tailored],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            <div key={label} className="rounded-xl border border-zinc-200/80 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
               <dt className="text-xs text-zinc-500">{label}</dt>
               <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
             </div>

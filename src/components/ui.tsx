@@ -4,10 +4,10 @@ import { setStatus, useStatus } from "@/lib/status";
 import { STATUSES, type Score, type Status } from "@/lib/types";
 
 const VERDICT_STYLE: Record<string, string> = {
-  strong: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200",
-  possible: "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200",
-  stretch: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200",
-  skip: "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
+  strong: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20",
+  possible: "bg-sky-50 text-sky-700 ring-1 ring-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/20",
+  stretch: "bg-amber-50 text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/20",
+  skip: "bg-zinc-100 text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-zinc-700",
 };
 
 export function ScoreBadge({ fit, large = false }: { fit: Score | null; large?: boolean }) {
@@ -57,7 +57,7 @@ export function StatusSelect({ id }: { id: string }) {
       value={status}
       onChange={(e) => setStatus(id, e.target.value as Status)}
       onClick={(e) => e.stopPropagation()}
-      className="rounded-lg border border-zinc-200 bg-white px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+      className="rounded-lg border border-zinc-200 bg-white px-2 py-1 text-sm text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
     >
       {STATUSES.map((s) => (
         <option key={s} value={s}>
@@ -101,7 +101,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900"
+      className="rounded-lg bg-zinc-800 px-3 py-1.5 text-sm text-white hover:bg-zinc-700 dark:bg-zinc-200 dark:text-zinc-900 dark:hover:bg-zinc-300"
     >
       Save as PDF
     </button>
