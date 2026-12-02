@@ -26,16 +26,26 @@ body {
 }
 
 /* Tailored resume (rendered from markdown) */
-.resume { font-family: var(--font-geist-sans), Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; }
-.resume h1 { font-size: 22pt; font-weight: 700; text-align: center; margin-bottom: 2pt; }
-.resume h1 + p { text-align: center; color: #52525b; margin-bottom: 10pt; }
-.resume h2 { font-size: 11.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1.5px solid #18181b; padding-bottom: 2pt; margin: 12pt 0 5pt; }
-.resume h3 { font-size: 10.5pt; font-weight: 600; margin: 7pt 0 1pt; }
+.resume { font-family: var(--font-geist-sans), Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #18181b; }
+.resume h1 { font-size: 21pt; font-weight: 700; letter-spacing: -.01em; text-align: center; margin-bottom: 1pt; }
+.resume h1 + p { text-align: center; color: #52525b; font-size: 9.5pt; margin-bottom: 8pt; }
+.resume h2 { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #27272a; border-bottom: .75pt solid #a1a1aa; padding-bottom: 2pt; margin: 11pt 0 4pt; }
+.resume h3 { font-size: 10pt; font-weight: 600; margin: 6pt 0 1pt; }
+.resume .entry { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 6pt; }
+.resume .entry h3 { margin: 0; }
+.resume .meta { font-style: italic; color: #52525b; font-size: 9.5pt; white-space: nowrap; }
 .resume p { margin: 2pt 0; }
-.resume ul { list-style: disc; padding-left: 16pt; margin: 2pt 0 4pt; }
-.resume li { margin: 1pt 0; }
-.resume a { color: inherit; text-decoration: underline; }
+.resume ul { list-style: disc; padding-left: 13pt; margin: 2pt 0 3pt; }
+.resume li { margin: 1pt 0; padding-left: 1pt; }
+.resume li::marker { color: #71717a; }
+.resume ul.skills { list-style: none; padding-left: 0; }
+.resume ul.skills li { margin: 0.5pt 0; }
+.resume a { color: inherit; text-decoration: none; }
+.resume h1 + p a { text-decoration: underline; text-decoration-color: #a1a1aa; text-underline-offset: 2pt; }
 .resume em { color: #52525b; }
+.resume h2 + .entry, .resume h2 + h3 { margin-top: 2pt; }
+.resume .entry, .resume h3 { break-after: avoid; }
+.resume li { break-inside: avoid; }
 
 @media print {
   /* Zero page margin stops the browser printing its date/title/URL header and footer;

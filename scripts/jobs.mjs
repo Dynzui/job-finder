@@ -6,6 +6,7 @@
 //   node scripts/jobs.mjs add <file>         add a job found by hand (JSON: title, company, description, …)
 //   node scripts/jobs.mjs top [n]            best eligible matches without a tailored application
 //   node scripts/jobs.mjs stats
+//   node scripts/jobs.mjs check-app <id>     style check for a tailored application
 
 import fs from "node:fs";
 import path from "node:path";
@@ -134,6 +135,35 @@ switch (cmd) {
     );
     break;
   }
+  case "check-app": {
+    // Style check for a tailored application: catches the usual "AI-written" tells.
+    const dir = path.join(DATA, "applications", safeId(arg ?? ""));
+    const problems = [];
+    for (const file of ["resume.md", "email.md"]) {
+      const f = path.join(dir, file);
+      if (!fs.existsSync(f)) {
+        problems.push(`${file}: missing`);
+        continue;
+      }
+      const lines = fs.readFileSync(f, "utf8").split(/\r?\n/);
+      lines.forEach((line, i) => {
+        const at = `${file}:${i + 1}`;
+        if (line.includes("—")) problems.push(`${at}: em dash. Use a comma, period or parentheses.`);
+        if (file === "email.md") {
+          if (/^\s*([-*+]|\d+\.)\s/.test(line)) problems.push(`${at}: list item. Write the email as short paragraphs.`);
+          if (/\s–\s/.test(line)) problems.push(`${at}: spaced en dash. Rewrite the sentence.`);
+          if (/\*\*|^#/.test(line)) problems.push(`${at}: Markdown formatting. Emails are plain text.`);
+        }
+        if (file === "resume.md" && /salary|\bPHP\b/i.test(line)) problems.push(`${at}: salary does not belong on the resume.`);
+      });
+    }
+    if (problems.length) {
+      console.log(problems.join("\n"));
+      process.exit(1);
+    }
+    console.log("OK");
+    break;
+  }
   default:
-    console.log("Usage: node scripts/jobs.mjs <unscored|show|save-scores|top|stats> [arg]");
+    console.log("Usage: node scripts/jobs.mjs <unscored|show|save-scores|top|stats|check-app> [arg]");
 }

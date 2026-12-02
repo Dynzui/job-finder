@@ -60,6 +60,20 @@ function frontMatter(text: string): { meta: Record<string, string>; body: string
   return { meta, body: m[2].trim() };
 }
 
+/**
+ * Resume layout: an entry heading followed by an all-italic line ("### Intern, FGC+"
+ * then "*2025–2026*") becomes one row with the italic text right-aligned, and the
+ * Skills list loses its bullets.
+ */
+function layoutResume(html: string): string {
+  return html
+    .replace(
+      /<h3>([\s\S]*?)<\/h3>\s*<p><em>([\s\S]*?)<\/em>([^<]*)<\/p>/g,
+      '<div class="entry"><h3>$1</h3><span class="meta">$2$3</span></div>',
+    )
+    .replace(/(<h2>Skills<\/h2>\s*)<ul>/i, '$1<ul class="skills">');
+}
+
 export function getApplication(id: string): Application {
   const dir = path.join("applications", safeId(id));
   const resume = readText(path.join(dir, "resume.md"));
@@ -67,7 +81,7 @@ export function getApplication(id: string): Application {
   const notes = readText(path.join(dir, "notes.md"));
   const parsed = email ? frontMatter(email) : null;
   return {
-    resumeHtml: resume ? (marked.parse(resume, { async: false }) as string) : null,
+    resumeHtml: resume ? layoutResume(marked.parse(resume, { async: false }) as string) : null,
     email: parsed
       ? { to: parsed.meta.to || null, subject: parsed.meta.subject ?? "", body: parsed.body }
       : null,
