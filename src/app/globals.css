@@ -38,6 +38,9 @@ body {
 .resume em { color: #52525b; }
 
 @media print {
-  @page { size: A4; margin: 14mm 15mm; }
+  /* Zero page margin stops the browser printing its date/title/URL header and footer;
+     the resume adds its own margins instead (cloned onto every printed page). */
+  @page { size: A4; margin: 0; }
+  .resume { padding: 14mm 15mm !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   body { background: white !important; }
 }
