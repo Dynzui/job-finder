@@ -1,0 +1,101 @@
+[
+  {
+    "id": "demo-brightpath-junior-web-developer",
+    "source": "demo",
+    "sourceName": "Sample data",
+    "title": "Junior Web Developer",
+    "company": "BrightPath Learning (fictional)",
+    "location": "Philippines",
+    "remote": true,
+    "salary": "PHP 35,000\u201345,000 monthly",
+    "tags": [
+      "Entry-level",
+      "Full Time"
+    ],
+    "postedAt": "2026-11-29T08:00:00.000Z",
+    "url": "https://example.com/jobs/demo-brightpath-junior-web-developer",
+    "applyUrl": "https://example.com/jobs/demo-brightpath-junior-web-developer",
+    "description": "BrightPath builds online courses for schools.\n\nRequirements\n- Fresh graduates welcome\n- HTML, CSS, JavaScript\n- Some experience with React or Next.js\n- Basic SQL\n- Good written English\n\nNice to have\n- Experience integrating APIs\n- Interest in AI tools",
+    "firstSeen": "2026-12-01T09:00:00.000Z",
+    "lastSeen": "9999-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "demo-northwind-it-support-associate",
+    "source": "demo",
+    "sourceName": "Sample data",
+    "title": "IT Support Associate",
+    "company": "Northwind Clinics (fictional)",
+    "location": "Bacolod City",
+    "remote": false,
+    "salary": null,
+    "tags": [
+      "Entry-level",
+      "On-site"
+    ],
+    "postedAt": "2026-11-28T08:00:00.000Z",
+    "url": "https://example.com/jobs/demo-northwind-it-support-associate",
+    "applyUrl": "https://example.com/jobs/demo-northwind-it-support-associate",
+    "description": "Support staff across three clinics in Bacolod.\n\nRequirements\n- IT or CS degree\n- Windows troubleshooting, printer and network basics\n- Install and configure workstations\n- Patient and clear communicator",
+    "firstSeen": "2026-12-01T09:00:00.000Z",
+    "lastSeen": "9999-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "demo-tidewater-python-developer",
+    "source": "demo",
+    "sourceName": "Sample data",
+    "title": "Python Developer",
+    "company": "Tidewater Analytics (fictional)",
+    "location": "Worldwide",
+    "remote": true,
+    "salary": "USD 1,500\u20132,200 monthly",
+    "tags": [
+      "Mid-level",
+      "Contract"
+    ],
+    "postedAt": "2026-11-26T08:00:00.000Z",
+    "url": "https://example.com/jobs/demo-tidewater-python-developer",
+    "applyUrl": "https://example.com/jobs/demo-tidewater-python-developer",
+    "description": "Build data pipelines in Python.\n\nRequirements\n- 2+ years professional Python\n- Django or FastAPI\n- PostgreSQL\n- Docker",
+    "firstSeen": "2026-12-01T09:00:00.000Z",
+    "lastSeen": "9999-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "demo-orbit-helpdesk-specialist",
+    "source": "demo",
+    "sourceName": "Sample data",
+    "title": "Help Desk Specialist",
+    "company": "Orbit Managed IT (fictional)",
+    "location": "Philippines",
+    "remote": true,
+    "salary": "USD 600\u2013800 monthly",
+    "tags": [
+      "Mid-level",
+      "Full Time"
+    ],
+    "postedAt": "2026-11-25T08:00:00.000Z",
+    "url": "https://example.com/jobs/demo-orbit-helpdesk-specialist",
+    "applyUrl": "https://example.com/jobs/demo-orbit-helpdesk-specialist",
+    "description": "Remote help desk for US clients.\n\nRequirements\n- 2 years help desk experience at an MSP\n- Microsoft 365 and Active Directory administration\n- US night shift",
+    "firstSeen": "2026-12-01T09:00:00.000Z",
+    "lastSeen": "9999-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "demo-lumen-senior-frontend",
+    "source": "demo",
+    "sourceName": "Sample data",
+    "title": "Senior Frontend Engineer",
+    "company": "Lumen Labs (fictional)",
+    "location": "United States only",
+    "remote": true,
+    "salary": "USD 150,000 yearly",
+    "tags": [
+      "Senior"
+    ],
+    "postedAt": "2026-11-24T08:00:00.000Z",
+    "url": "https://example.com/jobs/demo-lumen-senior-frontend",
+    "applyUrl": "https://example.com/jobs/demo-lumen-senior-frontend",
+    "description": "Senior React engineer. Must be authorized to work in the United States. 6+ years experience.",
+    "firstSeen": "2026-12-01T09:00:00.000Z",
+    "lastSeen": "9999-12-31T00:00:00.000Z"
+  }
+]

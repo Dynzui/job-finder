@@ -1,0 +1,78 @@
+{
+  "demo-brightpath-junior-web-developer": {
+    "score": 88,
+    "verdict": "strong",
+    "summary": "Entry-level and open to fresh graduates; asks for exactly the web stack in the profile (React/Next.js, SQL, APIs).",
+    "matched": [
+      "HTML/CSS/JavaScript",
+      "React",
+      "Next.js",
+      "SQL",
+      "API integration"
+    ],
+    "missing": [],
+    "eligible": true,
+    "scoredAt": "2026-12-01T09:00:00.000Z"
+  },
+  "demo-northwind-it-support-associate": {
+    "score": 81,
+    "verdict": "strong",
+    "summary": "Local Bacolod role that matches the IT support internship: OS installs, workstation setup and troubleshooting.",
+    "matched": [
+      "CS degree",
+      "Windows troubleshooting",
+      "Workstation setup",
+      "Communication"
+    ],
+    "missing": [
+      "Networking basics"
+    ],
+    "eligible": true,
+    "scoredAt": "2026-12-01T09:00:00.000Z"
+  },
+  "demo-tidewater-python-developer": {
+    "score": 52,
+    "verdict": "stretch",
+    "summary": "Good stack overlap but asks for 2+ years of professional Python.",
+    "matched": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "missing": [
+      "2+ years professional experience"
+    ],
+    "eligible": true,
+    "scoredAt": "2026-12-01T09:00:00.000Z"
+  },
+  "demo-orbit-helpdesk-specialist": {
+    "score": 35,
+    "verdict": "skip",
+    "summary": "Requires 2 years at an MSP plus Active Directory administration.",
+    "matched": [
+      "Technical support"
+    ],
+    "missing": [
+      "MSP experience",
+      "Active Directory",
+      "Microsoft 365 admin"
+    ],
+    "eligible": true,
+    "scoredAt": "2026-12-01T09:00:00.000Z"
+  },
+  "demo-lumen-senior-frontend": {
+    "score": 0,
+    "verdict": "skip",
+    "summary": "Senior role restricted to people authorized to work in the United States.",
+    "matched": [
+      "React"
+    ],
+    "missing": [
+      "6+ years experience",
+      "US work authorization"
+    ],
+    "eligible": false,
+    "scoredAt": "2026-12-01T09:00:00.000Z"
+  }
+}

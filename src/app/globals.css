@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Tailored resume (rendered from markdown) */
+.resume { font-family: var(--font-geist-sans), Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; }
+.resume h1 { font-size: 22pt; font-weight: 700; text-align: center; margin-bottom: 2pt; }
+.resume h1 + p { text-align: center; color: #52525b; margin-bottom: 10pt; }
+.resume h2 { font-size: 11.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1.5px solid #18181b; padding-bottom: 2pt; margin: 12pt 0 5pt; }
+.resume h3 { font-size: 10.5pt; font-weight: 600; margin: 7pt 0 1pt; }
+.resume p { margin: 2pt 0; }
+.resume ul { list-style: disc; padding-left: 16pt; margin: 2pt 0 4pt; }
+.resume li { margin: 1pt 0; }
+.resume a { color: inherit; text-decoration: underline; }
+.resume em { color: #52525b; }
+
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  body { background: white !important; }
+}
