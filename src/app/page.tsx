@@ -15,7 +15,10 @@ export default function Home() {
       {IS_DEMO && (
         <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           <strong>Demo mode.</strong> You are viewing a fictional candidate and sample jobs. The real app runs
-          locally on private data.
+          locally on private data.{" "}
+          <a className="font-medium underline" href="https://github.com/Dynzui/job-finder">
+            See how it works on GitHub →
+          </a>
         </div>
       )}
       <header className="mb-8">

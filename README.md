@@ -1,5 +1,7 @@
 # Job Finder
 
+**Live demo:** https://job-finder-jade-rho.vercel.app (fictional candidate and sample jobs)
+
 A personal job search assistant. It collects junior web developer and IT support jobs that are open to someone in the Philippines (remote, or on-site in Bacolod), scores each one against my profile with Claude, and writes a tailored resume, cover email and interview notes for the ones worth applying to.
 
 It runs for free: the website is a static Next.js app, the job feeds are free public APIs, and the AI work runs in Claude Code on a regular Claude subscription — no paid API key.
