@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ResumeArticle, ResumeFontPicker } from "@/components/ResumeView";
 import { PrintButton } from "@/components/ui";
 import { getApplication, getJob, getJobs } from "@/lib/data";
 
 export function generateStaticParams() {
   // Cache Components needs at least one entry; jobs without a resume 404.
   return getJobs().map((j) => ({ id: j.id }));
+}
+
+// The page title becomes the PDF's file name and title, so name it after the candidate.
+export async function generateMetadata({ params }: PageProps<"/jobs/[id]/resume">): Promise<Metadata> {
+  const { id } = await params;
+  const { resumeHtml } = getApplication(decodeURIComponent(id));
+  const name = resumeHtml?.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
+  return { title: name ? `${name} Resume` : "Resume" };
 }
 
 export default async function ResumePage({ params }: PageProps<"/jobs/[id]/resume">) {
@@ -17,13 +27,16 @@ export default async function ResumePage({ params }: PageProps<"/jobs/[id]/resum
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-5 py-8 print:p-0">
-      <div className="mb-6 flex items-center justify-between print:hidden">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link href={`/jobs/${encodeURIComponent(job.id)}`} className="text-sm text-zinc-500 hover:underline">
           ← {job.title} at {job.company}
         </Link>
-        <PrintButton />
+        <div className="flex items-center gap-3">
+          <ResumeFontPicker />
+          <PrintButton />
+        </div>
       </div>
-      <article className="resume rounded-xl bg-white p-10 text-zinc-900 shadow-sm ring-1 ring-zinc-200 print:rounded-none print:p-0 print:shadow-none print:ring-0" dangerouslySetInnerHTML={{ __html: resumeHtml }} />
+      <ResumeArticle html={resumeHtml} />
     </main>
   );
 }

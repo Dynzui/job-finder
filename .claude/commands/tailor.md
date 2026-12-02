@@ -39,6 +39,7 @@ Tailor an application for job `$ARGUMENTS`. Work from the project root.
    *2022–2026 · Dean's Lister*
    ```
    - The italic line straight after each `###` heading is shown right-aligned on the same row, so keep it short (dates, or 2–4 technologies) and keep the whole line in one pair of `*`.
+   - Summary: two or three plain sentences that read well aloud. Say who the candidate is, point to one concrete thing they built that fits this job, and say what role they want. No subject-less fragments ("Uses X, integrates Y, and writes Z."), no strings of adjectives, no "I" or "my", no "Available for…" line, no "results-driven", "detail-oriented" or similar.
    - Skills: 3–5 groups, most relevant to this job first, using the job's own terms where the profile supports them.
    - Projects and Experience: 1–3 bullets each, starting with a strong verb, each one line or two at most. Put whichever section and items matter most for this job first; drop items that don't help. Link a project's live demo or code when the profile gives one.
    - Keep it to one A4 page (roughly 400–450 words).
