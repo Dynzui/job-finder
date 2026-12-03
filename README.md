@@ -10,9 +10,11 @@ It runs for free: the website is a static Next.js app, the job feeds are free pu
 
 ```
  public job feeds ──► npm run collect ──► data/jobs.json
- (Himalayas, Remotive,      │  filters by title, seniority,
-  Remote OK, Jobicy,        │  location; de-duplicates
-  Greenhouse, Ashby, Lever) ▼
+ (Himalayas, We Work        │  filters by title, seniority,
+  Remotely, Working Nomads, │  location; de-duplicates
+  Remotive, Remote OK,      │
+  Jobicy, Greenhouse,       │
+  Ashby, Lever)             ▼
                      Claude Code: /score-jobs ──► data/scores.json
                      Claude Code: /tailor <id> ──► data/applications/<id>/
                                                      resume.md · email.md · notes.md
@@ -20,7 +22,7 @@ It runs for free: the website is a static Next.js app, the job feeds are free pu
                      Next.js dashboard (npm run dev)
 ```
 
-- **Collector** (`scripts/collect.mjs`) — pulls listings, keeps junior-friendly dev and IT support titles, drops senior roles and jobs restricted to other countries, merges into `data/jobs.json`. Sources and filters live in `scripts/sources.mjs`.
+- **Collector** (`scripts/collect.mjs`) — pulls listings, keeps junior-friendly dev and IT support titles, drops senior roles and jobs restricted to other countries (including "worldwide" listings whose title or headquarters line names another region), keeps on-site jobs only in Bacolod/Negros, merges into `data/jobs.json`. Sources and filters live in `scripts/sources.mjs`.
 - **Scoring** (`/score-jobs`) — Claude reads `data/profile.md` and each posting's requirement lines and writes a 0–100 score, a verdict, matched skills, gaps and whether the job is actually open to applicants in the Philippines. `scripts/jobs.mjs save-scores` validates every score before saving.
 - **Tailoring** (`/tailor <id>`) — Claude rewrites the resume and drafts an email using only facts in the profile. Nothing is ever sent automatically.
 - **Manual jobs** (`/add-job <text or link>`) — for Bacolod postings found on JobStreet, Facebook or by referral, which have no public API.

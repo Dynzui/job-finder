@@ -13,8 +13,11 @@ import {
   leverBoards,
   locationAllow,
   maxAgeDays,
+  onsiteAllow,
   titleExclude,
   titleInclude,
+  titleRegionExclude,
+  wwrCategories,
 } from "./sources.mjs";
 
 const DATA_DIR = path.resolve(process.env.JOB_DATA_DIR ?? "data");
@@ -23,6 +26,12 @@ const UA = "personal-job-finder/0.1 (non-commercial, links back to sources)";
 const DROP_AFTER_DAYS = 21; // forget jobs no feed has listed for this long
 
 // ---------- helpers ----------
+
+async function getText(url) {
+  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(120_000) });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.text();
+}
 
 async function getJson(url) {
   const res = await fetch(url, {
@@ -67,10 +76,12 @@ function looksRemote(location, extra = "") {
 }
 
 function keep(job) {
-  if (!titleInclude.test(job.title) || titleExclude.test(job.title)) return false;
+  if (!titleInclude.test(job.title) || titleExclude.test(job.title) || titleRegionExclude.test(job.title)) return false;
   if (job.postedAt && daysAgo(job.postedAt) > maxAgeDays) return false;
-  if (!job.remote) return false;
+  if (!job.remote) return onsiteAllow.test(job.location);
   const loc = job.location.trim();
+  // "U.S. Remote" or "Canada - Remote" ends in "Remote" but isn't open to you.
+  if (titleRegionExclude.test(loc) && !/philippines|apac|asia|worldwide|anywhere/i.test(loc)) return false;
   return loc === "" || locationAllow.test(loc);
 }
 
@@ -177,6 +188,65 @@ async function himalayas() {
     }));
 }
 
+async function weWorkRemotely() {
+  // Public RSS feeds, one per category. Item titles are "Company: Job title".
+  const jobs = new Map();
+  const feeds = await Promise.all(wwrCategories.map((c) => getText(`https://weworkremotely.com/categories/${c}.rss`)));
+  for (const xml of feeds) {
+    for (const item of xml.split("<item>").slice(1)) {
+      const tag = (t) => item.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1]?.trim() ?? "";
+      const link = tag("link");
+      const full = decodeEntities(tag("title"));
+      const i = full.indexOf(": ");
+      if (!link || i < 0) continue;
+      const region = decodeEntities(tag("region"));
+      const country = decodeEntities(tag("country")).replace(/^\P{L}+/u, "").trim();
+      const description = htmlToText(tag("description"));
+      // "Anywhere in the World" is often wrong; the posting's own "Headquarters:" line
+      // (e.g. "Remote - United States", "Remote, APAC") says where they actually hire.
+      const hq = description.match(/^Headquarters:\s*(.+)$/m)?.[1].trim();
+      const listed = region === "Anywhere in the World" ? "Worldwide" : [region, country].filter(Boolean).join(", ");
+      jobs.set(link, {
+        id: `wwr-${link.split("/").pop()}`,
+        source: "wwr",
+        sourceName: "We Work Remotely",
+        title: full.slice(i + 2),
+        company: full.slice(0, i),
+        location: hq || listed,
+        remote: true,
+        salary: null,
+        tags: [tag("category"), tag("type")].filter(Boolean),
+        postedAt: new Date(tag("pubDate")).toISOString(),
+        url: link,
+        applyUrl: link,
+        description,
+      });
+    }
+  }
+  return [...jobs.values()];
+}
+
+async function workingNomads() {
+  const d = await getJson("https://www.workingnomads.com/api/exposed_jobs/");
+  return d
+    .filter((j) => /development|administration|customer success/i.test(j.category_name ?? ""))
+    .map((j) => ({
+      id: `workingnomads-${j.url.match(/(\d+)\/?$/)?.[1] ?? j.url}`,
+      source: "workingnomads",
+      sourceName: "Working Nomads",
+      title: decodeEntities(j.title),
+      company: decodeEntities(j.company_name ?? ""),
+      location: j.location ?? "",
+      remote: true,
+      salary: null,
+      tags: (j.tags ?? "").split(",").map((t) => t.trim()).filter(Boolean),
+      postedAt: new Date(j.pub_date).toISOString(),
+      url: j.url,
+      applyUrl: j.url,
+      description: htmlToText(j.description),
+    }));
+}
+
 async function greenhouse(board) {
   const d = await getJson(`https://boards-api.greenhouse.io/v1/boards/${board}/jobs?content=true`);
   return d.jobs.map((j) => {
@@ -253,6 +323,8 @@ async function main() {
     ["Remote OK", remoteOk],
     ["Jobicy", jobicy],
     ["Himalayas", himalayas],
+    ["We Work Remotely", weWorkRemotely],
+    ["Working Nomads", workingNomads],
     ...greenhouseBoards.map((b) => [`Greenhouse/${b}`, () => greenhouse(b)]),
     ...ashbyBoards.map((b) => [`Ashby/${b}`, () => ashby(b)]),
     ...leverBoards.map((b) => [`Lever/${b}`, () => lever(b)]),

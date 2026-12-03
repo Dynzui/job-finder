@@ -11,6 +11,9 @@ export const greenhouseBoards = [
   "wikimedia",
   "grafanalabs",
   "cloudflare",
+  "turing", // global-remote engineering roles
+  "invisible", // hires worldwide
+  "hackerrank", // occasional global-remote and student roles
 ];
 
 export const ashbyBoards = [
@@ -22,11 +25,26 @@ export const ashbyBoards = [
   "livekit",
   "sentry",
   "replit",
+  "railway", // fully remote, hires globally
+  "neon", // has Asia-remote roles
 ];
 
 export const leverBoards = [
-  // e.g. "spotify" — most Lever boards are office-based, so none by default.
+  "toptal", // remote, hires from anywhere
 ];
+
+// We Work Remotely category feeds (RSS). Customer support is included because it
+// carries technical-support roles; the title filter below drops the rest.
+export const wwrCategories = [
+  "remote-full-stack-programming-jobs",
+  "remote-front-end-programming-jobs",
+  "remote-back-end-programming-jobs",
+  "remote-devops-sysadmin-jobs",
+  "remote-customer-support-jobs",
+];
+
+// On-site or hybrid jobs are kept only if they are here.
+export const onsiteAllow = /bacolod|negros|talisay|silay/i;
 
 // A title must match this to be kept...
 export const titleInclude =
@@ -35,6 +53,12 @@ export const titleInclude =
 // ...and must NOT match this (too senior or not a dev role).
 export const titleExclude =
   /\b(senior|sr\.?|staff|principal|lead|head|manager|director|architect|vp|vice president|chief|distinguished|expert|iii|iv|sales|account executive|recruiter|marketing manager|counsel|attorney)\b/i;
+
+// Titles that name a place or language you can't work in ("Support Engineer, India",
+// "Integration Engineer (Chicago)", "Spanish-Speaking"). Many "worldwide" listings
+// are really region-locked, and the title is often the only clue.
+export const titleRegionExclude =
+  /\b(us|usa|u\.s\.|united states|americas?|north america|namer|canada|uk|united kingdom|emea|europe|eu|dach|latam|latin america|brazil|mexico|argentina|colombia|chile|india|singapore|australia|anz|new zealand|japan|korea|china|germany|france|spain|bulgaria|poland|romania|chicago|new york|nyc|san francisco|sf|seattle|austin|boston|denver|london|berlin|toronto|tokyo|bangalore|bengaluru|spanish|french|german|portuguese|japanese|mandarin|korean|italian|dutch)\b|,\s*(west|east|northeast|northwest|southwest|central|midwest)\s*$/i;
 
 // Locations you can work from. A remote job whose location matches this is kept.
 export const locationAllow =
