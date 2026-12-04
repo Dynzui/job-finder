@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStatuses } from "@/lib/status";
 import type { JobWithScore, Status } from "@/lib/types";
-import { ScoreBadge, StatusSelect, TimeAgo } from "./ui";
+import { ScoreBadge, ShiftBadge, StatusSelect, TimeAgo } from "./ui";
 
 export type JobCard = Omit<JobWithScore, "description">;
 
@@ -17,6 +17,25 @@ const TABS = [
 type Tab = (typeof TABS)[number]["key"];
 
 const PIPELINE: Status[] = ["applied", "interviewing", "offer", "rejected"];
+
+const HOURS = [
+  { key: "any", label: "Any hours" },
+  { key: "day", label: "☀ Day shift" },
+  { key: "evening", label: "◐ Afternoon–evening" },
+  { key: "night", label: "☾ Night shift" },
+  { key: "flexible", label: "↔ Flexible" },
+  { key: "not-night", label: "Anything but night" },
+  { key: "unknown", label: "Not stated" },
+] as const;
+type Hours = (typeof HOURS)[number]["key"];
+
+function matchesHours(h: Hours, job: JobCard) {
+  const k = job.schedule?.kind;
+  if (h === "any") return true;
+  if (h === "unknown") return !k;
+  if (h === "not-night") return k !== "night" && k !== "rotating";
+  return k === h;
+}
 
 function inTab(tab: Tab, job: JobCard, status: Status) {
   if (tab === "hidden") return status === "hidden";
@@ -32,6 +51,7 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
   const [tab, setTab] = useState<Tab>(() => (jobs.some((j) => j.fit) ? "matches" : "all"));
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"score" | "newest">("score");
+  const [hours, setHours] = useState<Hours>("any");
 
   const counts = useMemo(() => {
     const c = {} as Record<Tab, number>;
@@ -44,10 +64,11 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
     const list = jobs.filter(
       (j) =>
         inTab(tab, j, statuses[j.id]?.status ?? "new") &&
+        matchesHours(hours, j) &&
         (!q || `${j.title} ${j.company} ${j.location} ${j.tags.join(" ")} ${j.fit?.matched.join(" ") ?? ""}`.toLowerCase().includes(q)),
     );
     return sort === "newest" ? [...list].sort((a, b) => b.postedAt.localeCompare(a.postedAt)) : list;
-  }, [jobs, statuses, tab, query, sort]);
+  }, [jobs, statuses, tab, query, sort, hours]);
 
   return (
     <div>
@@ -73,6 +94,18 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
             onChange={(e) => setQuery(e.target.value)}
             className="w-56 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
           />
+          <select
+            aria-label="Working hours"
+            value={hours}
+            onChange={(e) => setHours(e.target.value as Hours)}
+            className="rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            {HOURS.map((h) => (
+              <option key={h.key} value={h.key}>
+                {h.label}
+              </option>
+            ))}
+          </select>
           <select
             aria-label="Sort"
             value={sort}
@@ -109,6 +142,7 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
                   <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">Probably not open to applicants in the Philippines</p>
                 )}
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <ShiftBadge schedule={job.schedule} />
                   {job.fit?.matched.slice(0, 6).map((s) => (
                     <span key={s} className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                       {s}

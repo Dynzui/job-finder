@@ -1,6 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import { setStatus, useStatus } from "@/lib/status";
+import type { Schedule } from "@/lib/schedule";
 import { STATUSES, type Score, type Status } from "@/lib/types";
 
 const VERDICT_STYLE: Record<string, string> = {
@@ -105,5 +106,26 @@ export function PrintButton() {
     >
       Save as PDF
     </button>
+  );
+}
+
+const SHIFT_STYLE: Record<string, { icon: string; cls: string }> = {
+  day: { icon: "☀", cls: "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300" },
+  evening: { icon: "◐", cls: "bg-orange-50 text-orange-800 dark:bg-orange-500/10 dark:text-orange-300" },
+  night: { icon: "☾", cls: "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300" },
+  flexible: { icon: "↔", cls: "bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300" },
+  rotating: { icon: "↻", cls: "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300" },
+  varies: { icon: "?", cls: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300" },
+};
+
+/** Working hours in Philippine time, detected from the posting. */
+export function ShiftBadge({ schedule }: { schedule: Schedule | null }) {
+  if (!schedule)
+    return <span className="rounded-md px-2 py-0.5 text-xs text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-700">Hours not stated</span>;
+  const s = SHIFT_STYLE[schedule.kind];
+  return (
+    <span title={schedule.detail} className={`rounded-md px-2 py-0.5 text-xs font-medium ${s.cls}`}>
+      {s.icon} {schedule.label}
+    </span>
   );
 }

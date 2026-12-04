@@ -1,3 +1,5 @@
+import type { Schedule } from "./schedule";
+
 export type Job = {
   id: string;
   source: string;
@@ -36,7 +38,7 @@ export type Application = {
   notes: string | null;
 };
 
-export type JobWithScore = Job & { fit: Score | null; tailored: boolean };
+export type JobWithScore = Job & { fit: Score | null; tailored: boolean; schedule: Schedule | null };
 
 export const STATUSES = ["new", "saved", "applied", "interviewing", "offer", "rejected", "hidden"] as const;
 export type Status = (typeof STATUSES)[number];

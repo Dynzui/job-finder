@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CopyButton, ScoreBadge, StatusSelect, TimeAgo, VerdictPill } from "@/components/ui";
+import { CopyButton, ScoreBadge, ShiftBadge, StatusSelect, TimeAgo, VerdictPill } from "@/components/ui";
 import { getApplication, getJob, getJobs } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -44,6 +44,25 @@ export default async function JobPage({ params }: PageProps<"/jobs/[id]">) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-8">
+          <section className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="flex items-center gap-2">
+              <h2 className="font-semibold">Working hours</h2>
+              <ShiftBadge schedule={job.schedule} />
+            </div>
+            {job.schedule ? (
+              <>
+                <p className="mt-2 leading-relaxed text-zinc-700 dark:text-zinc-300">{job.schedule.detail}</p>
+                <p className="mt-2 border-l-2 border-zinc-200 pl-3 text-sm italic text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                  &ldquo;{job.schedule.quote}&rdquo;
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                The posting doesn&apos;t say. Ask about the schedule before you apply, or check the full posting.
+              </p>
+            )}
+          </section>
+
           {fit ? (
             <section className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex items-center gap-2">

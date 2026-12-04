@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
+import { detectSchedule } from "./schedule";
 import type { Application, Job, JobWithScore, Score } from "./types";
 
 /**
@@ -40,6 +41,7 @@ export function getJobs(): JobWithScore[] {
       ...j,
       fit: scores[j.id] ?? null,
       tailored: fs.existsSync(path.join(DATA_DIR, "applications", safeId(j.id))),
+      schedule: detectSchedule(j.description, j.location),
     }))
     .sort((a, b) => (b.fit?.score ?? -1) - (a.fit?.score ?? -1) || b.postedAt.localeCompare(a.postedAt));
 }
